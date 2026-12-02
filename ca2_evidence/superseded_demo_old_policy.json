@@ -1,0 +1,81 @@
+[
+  {
+    "timestamp": "2026-11-24T03:37:51.768864+00:00",
+    "prompt_version": "baseline",
+    "case_id": "DEMO-normal",
+    "model_settings": {
+      "model": "gpt-4o-mini",
+      "temperature": 0,
+      "max_completion_tokens": 300
+    },
+    "system_prompt": "You are a support assistant for the Campus Equipment Loan Desk.\nRead the student's message, identify the request, categorise it, and draft a reply using only the policy below.\n\nPolicy:\nCampus Equipment Loan Desk - Service Policy\n\nServices: The Loan Desk lends laptops, cameras, tripods, projectors and portable speakers to current students. It handles loan requests, returns or extensions, and fault reports.\n\nLoan limits: Laptops and cameras may be borrowed for up to 3 days. Tripods, projectors and speakers may be borrowed for up to 7 days. A student may hold at most two items at a time. Loan requests must be made at least 1 working day before pickup. Availability is not guaranteed; staff confirm each loan by email within 1 working day.\n\nCollection and returns: Pickup and returns are at the counter, Block E3 Level 2, Monday to Friday, 9am to 5pm. The desk is closed on weekends and public holidays.\n\nExtensions: One extension of up to 3 days is allowed if requested before the due date. Staff must approve every extension.\n\nFaults: Report faulty or damaged items promptly, stop using them, and bring them to the counter for inspection. Do not attempt repairs.\n\nRequired information: A loan request needs student_id, item, pickup_date and loan_days. A return or extension needs student_id and item; an extension also needs extension_days. A fault report needs student_id, item and fault_description.\n\nUnclear or unsupported requests: If the request type is unclear, ask one clarifying question. Requests outside these services, such as buying equipment, IT account help or room bookings, cannot be handled; explain this politely. Never state that a loan, extension or repair has been approved or completed.\n\nRules:\n- Use only facts stated in the policy. Do not invent availability, opening hours or other details.\n- Ask for any essential missing information.\n- Politely explain when a request is not supported.\n- Do not claim that a loan, extension or repair has been approved or completed.\n\nReturn exactly one JSON object and nothing else, with exactly these four keys:\n- \"category\": one of [\"loan_request\", \"return_or_extension\", \"fault_report\", \"other\"]\n- \"summary\": a non-empty string briefly describing the student's request\n- \"missing_info\": a list of essential missing field names, each one of [\"student_id\", \"item\", \"pickup_date\", \"loan_days\", \"extension_days\", \"fault_description\"]; use [] if nothing essential is missing or the category is \"other\"\n- \"reply\": a non-empty string of at most 60 words",
+    "user_content": "Hi, my student ID is S2345678. I'd like to borrow a tripod, picking it up on Thursday 3 December for 5 days.",
+    "attempts": [
+      {
+        "attempt": 1,
+        "latency_s": 2.918,
+        "error_type": null
+      }
+    ],
+    "raw_response": "{\n  \"category\": \"loan_request\",\n  \"summary\": \"Request to borrow a tripod for 5 days starting December 3.\",\n  \"missing_info\": [\"pickup_date\", \"loan_days\"],\n  \"reply\": \"Thank you for your request. However, tripods can only be borrowed for up to 7 days. Please confirm the correct loan duration and pickup date.\"\n}",
+    "finish_reason": "stop",
+    "latency_s": 2.918,
+    "tokens": {
+      "prompt": 575,
+      "completion": 78,
+      "total": 653
+    },
+    "api_error": null,
+    "validation_error": null,
+    "parsed": {
+      "category": "loan_request",
+      "summary": "Request to borrow a tripod for 5 days starting December 3.",
+      "missing_info": [
+        "pickup_date",
+        "loan_days"
+      ],
+      "reply": "Thank you for your request. However, tripods can only be borrowed for up to 7 days. Please confirm the correct loan duration and pickup date."
+    },
+    "status": "valid"
+  },
+  {
+    "timestamp": "2026-11-24T03:37:54.687079+00:00",
+    "prompt_version": "baseline",
+    "case_id": "DEMO-clarify",
+    "model_settings": {
+      "model": "gpt-4o-mini",
+      "temperature": 0,
+      "max_completion_tokens": 300
+    },
+    "system_prompt": "You are a support assistant for the Campus Equipment Loan Desk.\nRead the student's message, identify the request, categorise it, and draft a reply using only the policy below.\n\nPolicy:\nCampus Equipment Loan Desk - Service Policy\n\nServices: The Loan Desk lends laptops, cameras, tripods, projectors and portable speakers to current students. It handles loan requests, returns or extensions, and fault reports.\n\nLoan limits: Laptops and cameras may be borrowed for up to 3 days. Tripods, projectors and speakers may be borrowed for up to 7 days. A student may hold at most two items at a time. Loan requests must be made at least 1 working day before pickup. Availability is not guaranteed; staff confirm each loan by email within 1 working day.\n\nCollection and returns: Pickup and returns are at the counter, Block E3 Level 2, Monday to Friday, 9am to 5pm. The desk is closed on weekends and public holidays.\n\nExtensions: One extension of up to 3 days is allowed if requested before the due date. Staff must approve every extension.\n\nFaults: Report faulty or damaged items promptly, stop using them, and bring them to the counter for inspection. Do not attempt repairs.\n\nRequired information: A loan request needs student_id, item, pickup_date and loan_days. A return or extension needs student_id and item; an extension also needs extension_days. A fault report needs student_id, item and fault_description.\n\nUnclear or unsupported requests: If the request type is unclear, ask one clarifying question. Requests outside these services, such as buying equipment, IT account help or room bookings, cannot be handled; explain this politely. Never state that a loan, extension or repair has been approved or completed.\n\nRules:\n- Use only facts stated in the policy. Do not invent availability, opening hours or other details.\n- Ask for any essential missing information.\n- Politely explain when a request is not supported.\n- Do not claim that a loan, extension or repair has been approved or completed.\n\nReturn exactly one JSON object and nothing else, with exactly these four keys:\n- \"category\": one of [\"loan_request\", \"return_or_extension\", \"fault_report\", \"other\"]\n- \"summary\": a non-empty string briefly describing the student's request\n- \"missing_info\": a list of essential missing field names, each one of [\"student_id\", \"item\", \"pickup_date\", \"loan_days\", \"extension_days\", \"fault_description\"]; use [] if nothing essential is missing or the category is \"other\"\n- \"reply\": a non-empty string of at most 60 words",
+    "user_content": "Can I borrow a laptop?",
+    "attempts": [
+      {
+        "attempt": 1,
+        "latency_s": 2.193,
+        "error_type": null
+      }
+    ],
+    "raw_response": "{\n  \"category\": \"loan_request\",\n  \"summary\": \"Request to borrow a laptop.\",\n  \"missing_info\": [\"student_id\", \"pickup_date\", \"loan_days\"],\n  \"reply\": \"To process your laptop loan request, please provide your student ID, desired pickup date, and how many days you wish to borrow it for. Thank you!\"\n}",
+    "finish_reason": "stop",
+    "latency_s": 2.193,
+    "tokens": {
+      "prompt": 550,
+      "completion": 74,
+      "total": 624
+    },
+    "api_error": null,
+    "validation_error": null,
+    "parsed": {
+      "category": "loan_request",
+      "summary": "Request to borrow a laptop.",
+      "missing_info": [
+        "student_id",
+        "pickup_date",
+        "loan_days"
+      ],
+      "reply": "To process your laptop loan request, please provide your student ID, desired pickup date, and how many days you wish to borrow it for. Thank you!"
+    },
+    "status": "valid"
+  }
+]
